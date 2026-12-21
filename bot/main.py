@@ -6,6 +6,7 @@ from telegram import BotCommand
 from telegram.ext import Application, ApplicationBuilder
 
 from . import handlers
+from .concurrency import PerUserUpdateProcessor
 from .config import Settings
 from .i18n import TEXTS
 from .limits import RateLimiter
@@ -21,7 +22,13 @@ async def _set_menu(app: Application) -> None:
 
 
 def build_app(settings: Settings, llm: LLM | None = None) -> Application:
-    app = ApplicationBuilder().token(settings.telegram_token).post_init(_set_menu).build()
+    app = (
+        ApplicationBuilder()
+        .token(settings.telegram_token)
+        .concurrent_updates(PerUserUpdateProcessor(settings.max_concurrent_updates))
+        .post_init(_set_menu)
+        .build()
+    )
     app.bot_data["settings"] = settings
     app.bot_data["llm"] = llm or OpenAILLM(settings.openai_api_key, settings.openai_model, settings.openai_timeout)
     app.bot_data["limiter"] = RateLimiter(settings.requests_per_hour)

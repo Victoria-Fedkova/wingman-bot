@@ -18,3 +18,4 @@ class Settings(BaseSettings):
     requests_per_hour: int = 30  # AI calls per user per hour
     date_turns: int = 6          # messages in a practice date before feedback
     max_history_chars: int = 6000
+    max_concurrent_updates: int = 64  # updates handled at once (each user's still in order)

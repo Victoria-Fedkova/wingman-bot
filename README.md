@@ -22,8 +22,11 @@ picked automatically from the user's Telegram language.
 
 - **Per-user state.** Every conversation lives in the user's own `context.user_data`, so any
   number of people can use the bot at once without mixing up their chats.
-- **Fully async.** Uses `AsyncOpenAI` with timeouts and retries, so a slow AI response never
-  blocks other users. A typing indicator shows while the AI is working.
+- **Fully async, users in parallel.** python-telegram-bot handles one update at a time by default,
+  so one slow AI call would stall everyone. A custom update processor (`bot/concurrency.py`) runs
+  different users' updates concurrently while keeping each user's own messages in order, since
+  they share conversation state. `AsyncOpenAI` has timeouts and retries, and a typing indicator
+  shows while the AI is working.
 - **Cost and abuse control.** Per-user rate limit (30 AI requests per hour by default), capped
   chat history, and a bounded length for practice dates.
 - **Graceful failures.** AI errors become a friendly message; a global error handler logs the rest.
@@ -47,6 +50,7 @@ bot/
   llm.py        async OpenAI wrapper behind a small interface
   limits.py     per-user sliding-window rate limiter
   config.py     settings from environment variables
+  concurrency.py  parallel across users, ordered per user
 tests/          19 tests with a fake chat and a fake LLM
 ```
 
