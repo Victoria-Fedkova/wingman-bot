@@ -1,0 +1,12 @@
+# Free Render web service running the bot in webhook mode.
+# RENDER_EXTERNAL_URL and PORT are set by Render, so only the two secrets are needed.
+services:
+  - type: web
+    name: wingman-bot
+    runtime: docker
+    plan: free
+    envVars:
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
