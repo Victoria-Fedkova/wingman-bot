@@ -1,8 +1,10 @@
 """Thin async wrapper around the OpenAI chat API, easy to fake in tests."""
+
 import logging
-from typing import Protocol
+from typing import Protocol, cast
 
 from openai import APIError, AsyncOpenAI
+from openai.types.chat import ChatCompletionMessageParam
 
 log = logging.getLogger(__name__)
 
@@ -25,7 +27,11 @@ class OpenAILLM:
     async def complete(self, messages: Messages, temperature: float = 0.8) -> str:
         try:
             resp = await self.client.chat.completions.create(
-                model=self.model, messages=messages, temperature=temperature, max_tokens=700)
+                model=self.model,
+                messages=cast(list[ChatCompletionMessageParam], messages),
+                temperature=temperature,
+                max_tokens=700,
+            )
         except APIError as exc:
             log.warning("OpenAI error: %s", exc)
             raise LLMError(str(exc)) from exc

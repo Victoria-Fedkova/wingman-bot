@@ -1,6 +1,6 @@
 import time
-from collections.abc import Callable
 from collections import defaultdict, deque
+from collections.abc import Callable
 
 
 class RateLimiter:

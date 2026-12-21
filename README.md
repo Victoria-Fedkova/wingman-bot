@@ -1,5 +1,9 @@
 # Wingman: AI Dating Coach for Telegram
 
+![python](https://img.shields.io/badge/python-3.11%2B-blue)
+![mypy](https://img.shields.io/badge/mypy-strict-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 A Telegram bot that helps with online dating: it writes a dating-profile bio, suggests a first
 message for a new match, proposes what to answer in an ongoing chat, and lets you practice
 flirting with fictional characters, then gives feedback.
@@ -32,7 +36,8 @@ picked automatically from the user's Telegram language.
 - **Graceful failures.** AI errors become a friendly message; a global error handler logs the rest.
   HTTP request logs are silenced so the bot token never ends up in logs.
 - **Testable core.** Conversation logic (`bot/coach.py`) is independent of Telegram. Handlers are
-  tested end to end with a fake chat and a fake LLM: 19 tests, no network or keys needed.
+  tested end to end with a fake chat and a fake LLM: 23 tests, no network or keys needed. CI also runs ruff and
+  mypy in strict mode.
 - **Two run modes.** Long polling for local development; webhook with a secret token in production.
   On Render the public URL is detected automatically.
 - **Safe content choices.** Characters are fictional, prompts forbid comments about looks, and
@@ -54,7 +59,7 @@ bot/
   limits.py     per-user sliding-window rate limiter
   config.py     settings from environment variables
   concurrency.py  parallel across users, ordered per user
-tests/          19 tests with a fake chat and a fake LLM
+tests/          23 tests with a fake chat and a fake LLM
 ```
 
 ## Run locally
@@ -64,7 +69,7 @@ tests/          19 tests with a fake chat and a fake LLM
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .
 cp .env.example .env     # set TELEGRAM_TOKEN and OPENAI_API_KEY, leave WEBHOOK_URL empty
 python -m bot.main
 ```
@@ -101,8 +106,10 @@ docker run --env-file .env -p 8080:8080 wingman-bot
 ## Tests
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -e ".[dev]"
 pytest
+ruff check . && ruff format --check .
+mypy
 ```
 
 ## License

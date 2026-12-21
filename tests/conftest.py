@@ -48,10 +48,15 @@ class Chat:
     def _update(self, text=None, data=None):
         async def reply_text(text, reply_markup=None):
             self.replies.append((text, reply_markup))
+
         message = SimpleNamespace(text=text, reply_text=reply_text)
         query = SimpleNamespace(data=data, answer=AsyncMock(), edit_message_reply_markup=AsyncMock()) if data else None
-        return SimpleNamespace(effective_user=self.user, effective_chat=SimpleNamespace(id=self.user.id),
-                               effective_message=message, callback_query=query)
+        return SimpleNamespace(
+            effective_user=self.user,
+            effective_chat=SimpleNamespace(id=self.user.id),
+            effective_message=message,
+            callback_query=query,
+        )
 
     async def send(self, handler, text=None):
         await handler(self._update(text=text), self.context)

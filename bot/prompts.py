@@ -42,14 +42,18 @@ _DATE_BASE = (
 )
 
 CHARACTERS = {
-    "mia": {"name": "Mia", "emoji": "🎮",
-            "persona": "28, indie game designer, sarcastic, loves pixel art and terrible puns."},
-    "leo": {"name": "Leo", "emoji": "🏔️",
-            "persona": "31, mountain guide, calm, laconic, secretly writes poetry."},
-    "sofia": {"name": "Sofia", "emoji": "🩺",
-              "persona": "30, ER doctor, busy, direct, values people who get to the point."},
-    "max": {"name": "Max", "emoji": "📚",
-            "persona": "27, barista and bookworm, shy at first, lights up about sci-fi."},
+    "mia": {
+        "name": "Mia",
+        "emoji": "🎮",
+        "persona": "28, indie game designer, sarcastic, loves pixel art and terrible puns.",
+    },
+    "leo": {"name": "Leo", "emoji": "🏔️", "persona": "31, mountain guide, calm, laconic, secretly writes poetry."},
+    "sofia": {
+        "name": "Sofia",
+        "emoji": "🩺",
+        "persona": "30, ER doctor, busy, direct, values people who get to the point.",
+    },
+    "max": {"name": "Max", "emoji": "📚", "persona": "27, barista and bookworm, shy at first, lights up about sci-fi."},
 }
 
 

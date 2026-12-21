@@ -4,13 +4,15 @@ LANGUAGES = {"en": "English", "uk": "Ukrainian"}
 
 TEXTS = {
     "en": {
-        "start": ("Hi, I'm Wingman, your AI dating coach 👋\n\n"
-                  "/profile – write a dating profile bio\n"
-                  "/opener – a first message for a new match\n"
-                  "/reply – what to answer in an ongoing chat\n"
-                  "/date – practice chatting with a fictional match\n"
-                  "/ask – ask me anything\n"
-                  "/cancel – stop the current mode"),
+        "start": (
+            "Hi, I'm Wingman, your AI dating coach 👋\n\n"
+            "/profile – write a dating profile bio\n"
+            "/opener – a first message for a new match\n"
+            "/reply – what to answer in an ongoing chat\n"
+            "/date – practice chatting with a fictional match\n"
+            "/ask – ask me anything\n"
+            "/cancel – stop the current mode"
+        ),
         "menu_profile": "Write a dating profile",
         "menu_opener": "First message for a match",
         "menu_reply": "Help with an ongoing chat",
@@ -33,8 +35,10 @@ TEXTS = {
         "regenerate": "🔁 Another version",
         "like": "👍 I like it",
         "liked": "Great, good luck! 🍀",
-        "reply_intro": ("Paste or forward the last messages from your chat, one per message, "
-                        "starting each with 'Me:' or 'Them:'. Then tap a button below."),
+        "reply_intro": (
+            "Paste or forward the last messages from your chat, one per message, "
+            "starting each with 'Me:' or 'Them:'. Then tap a button below."
+        ),
         "reply_next": "Suggest my next message",
         "reply_invite": "Suggest a date invite",
         "reply_saved": "Saved ({count} messages). Add more or tap a button.",
@@ -50,13 +54,15 @@ TEXTS = {
         "error": "Something went wrong talking to the AI. Please try again.",
     },
     "uk": {
-        "start": ("Привіт, я Wingman, твій AI-коуч для знайомств 👋\n\n"
-                  "/profile – написати анкету для сайту знайомств\n"
-                  "/opener – перше повідомлення для нового метчу\n"
-                  "/reply – що відповісти в листуванні\n"
-                  "/date – потренуватися з вигаданим персонажем\n"
-                  "/ask – запитати що завгодно\n"
-                  "/cancel – вийти з поточного режиму"),
+        "start": (
+            "Привіт, я Wingman, твій AI-коуч для знайомств 👋\n\n"
+            "/profile – написати анкету для сайту знайомств\n"
+            "/opener – перше повідомлення для нового метчу\n"
+            "/reply – що відповісти в листуванні\n"
+            "/date – потренуватися з вигаданим персонажем\n"
+            "/ask – запитати що завгодно\n"
+            "/cancel – вийти з поточного режиму"
+        ),
         "menu_profile": "Написати анкету",
         "menu_opener": "Перше повідомлення",
         "menu_reply": "Допомога з листуванням",
@@ -79,8 +85,10 @@ TEXTS = {
         "regenerate": "🔁 Інший варіант",
         "like": "👍 Подобається",
         "liked": "Чудово, успіхів! 🍀",
-        "reply_intro": ("Встав або перешли останні повідомлення з чату, по одному, "
-                        "починаючи з 'Я:' або 'Вона:'/'Він:'. Потім натисни кнопку нижче."),
+        "reply_intro": (
+            "Встав або перешли останні повідомлення з чату, по одному, "
+            "починаючи з 'Я:' або 'Вона:'/'Він:'. Потім натисни кнопку нижче."
+        ),
         "reply_next": "Що написати далі",
         "reply_invite": "Як запросити на побачення",
         "reply_saved": "Збережено ({count} повідомлень). Додай ще або натисни кнопку.",
@@ -102,5 +110,5 @@ def lang_of(language_code: str | None) -> str:
     return "uk" if (language_code or "").lower().startswith("uk") else "en"
 
 
-def t(lang: str, key: str, **kwargs) -> str:
+def t(lang: str, key: str, **kwargs: object) -> str:
     return TEXTS[lang][key].format(**kwargs)

@@ -59,6 +59,7 @@ async def test_rate_limit_blocks_ai_calls(make_chat):
 
 async def test_ai_error_is_reported_politely(settings):
     from tests.conftest import Chat
+
     chat = Chat(settings, FakeLLM(fail=True))
     await chat.send(handlers.ask)
     assert await chat.send(handlers.on_text, "hi") == "Something went wrong talking to the AI. Please try again."
@@ -70,6 +71,7 @@ async def test_text_without_mode_points_to_menu(make_chat):
 
 def test_app_builds_and_registers_handlers(settings):
     from bot.main import build_app
+
     app = build_app(settings.model_copy(update={"telegram_token": "123:ABC"}), llm=FakeLLM())
     assert len(app.handlers[0]) == len(handlers.COMMANDS) + 2
 

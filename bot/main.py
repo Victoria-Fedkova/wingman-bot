@@ -1,13 +1,15 @@
 """Entry point: long polling locally, webhook when WEBHOOK_URL is set."""
+
 import hashlib
 import logging
 
 from telegram import BotCommand
-from telegram.ext import Application, ApplicationBuilder, PersistenceInput, PicklePersistence
+from telegram.ext import ApplicationBuilder, PersistenceInput, PicklePersistence
 
 from . import handlers
 from .concurrency import PerUserUpdateProcessor
 from .config import Settings
+from .handlers import App
 from .i18n import TEXTS
 from .limits import RateLimiter
 from .llm import LLM, OpenAILLM
@@ -15,13 +17,13 @@ from .llm import LLM, OpenAILLM
 MENU = ["profile", "opener", "reply", "date", "ask", "cancel"]
 
 
-async def _set_menu(app: Application) -> None:
+async def _set_menu(app: App) -> None:
     for lang, code in (("en", None), ("uk", "uk")):
         cmds = [BotCommand(c, TEXTS[lang][f"menu_{c}"]) for c in MENU]
         await app.bot.set_my_commands(cmds, language_code=code)
 
 
-def build_app(settings: Settings, llm: LLM | None = None) -> Application:
+def build_app(settings: Settings, llm: LLM | None = None) -> App:
     builder = (
         ApplicationBuilder()
         .token(settings.telegram_token)
@@ -51,9 +53,13 @@ def main() -> None:
     settings = Settings()
     app = build_app(settings)
     if settings.webhook_url:
-        app.run_webhook(listen="0.0.0.0", port=settings.port, url_path="telegram",
-                        webhook_url=settings.webhook_url.rstrip("/") + "/telegram",
-                        secret_token=settings.webhook_secret or webhook_secret(settings.telegram_token))
+        app.run_webhook(
+            listen="0.0.0.0",
+            port=settings.port,
+            url_path="telegram",
+            webhook_url=settings.webhook_url.rstrip("/") + "/telegram",
+            secret_token=settings.webhook_secret or webhook_secret(settings.telegram_token),
+        )
     else:
         app.run_polling()
 

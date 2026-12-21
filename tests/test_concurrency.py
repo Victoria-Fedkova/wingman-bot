@@ -7,7 +7,6 @@ from telegram import Update, User
 from bot.concurrency import PerUserUpdateProcessor
 
 
-
 def _make(user_id: int) -> Update:
     update = Update(update_id=user_id)
     update._effective_user = User(id=user_id, first_name="u", is_bot=False)

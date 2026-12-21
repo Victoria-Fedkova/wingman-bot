@@ -55,7 +55,7 @@ async def test_failed_turn_is_not_counted():
 
 def test_date_history_is_trimmed_but_keeps_system_prompt():
     d = PracticeDate("max", "en", turns=99, max_chars=100)
-    for i in range(20):
+    for _ in range(20):
         d.history += [{"role": "user", "content": "x" * 30}, {"role": "assistant", "content": "y" * 30}]
     msgs = d.messages()
     assert msgs[0]["role"] == "system" and msgs[1]["role"] == "user"
@@ -94,6 +94,7 @@ async def test_openai_wrapper_with_fake_client():
 
     async def failing(**kw):
         import httpx
+
         raise APIError("down", request=httpx.Request("POST", "https://api.openai.com"), body=None)
 
     llm.client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=failing)))
@@ -104,6 +105,7 @@ async def test_openai_wrapper_with_fake_client():
 def test_webhook_url_falls_back_to_render(monkeypatch):
     from bot.config import Settings
     from bot.main import webhook_secret
+
     monkeypatch.setenv("RENDER_EXTERNAL_URL", "https://wingman.onrender.com")
     s = Settings(telegram_token="t", openai_api_key="k", _env_file=None)
     assert s.webhook_url == "https://wingman.onrender.com"

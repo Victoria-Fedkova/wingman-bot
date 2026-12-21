@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     port: int = 8080
 
     requests_per_hour: int = 30  # AI calls per user per hour
-    date_turns: int = 6          # messages in a practice date before feedback
+    date_turns: int = 6  # messages in a practice date before feedback
     max_history_chars: int = 6000
     # Optional file that keeps users' conversations across restarts. Needs a persistent disk
     # (Render's free plan has none, so state resets when the instance restarts or sleeps).
