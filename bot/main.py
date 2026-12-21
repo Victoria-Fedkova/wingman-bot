@@ -3,7 +3,7 @@ import hashlib
 import logging
 
 from telegram import BotCommand
-from telegram.ext import Application, ApplicationBuilder
+from telegram.ext import Application, ApplicationBuilder, PersistenceInput, PicklePersistence
 
 from . import handlers
 from .concurrency import PerUserUpdateProcessor
@@ -22,13 +22,17 @@ async def _set_menu(app: Application) -> None:
 
 
 def build_app(settings: Settings, llm: LLM | None = None) -> Application:
-    app = (
+    builder = (
         ApplicationBuilder()
         .token(settings.telegram_token)
         .concurrent_updates(PerUserUpdateProcessor(settings.max_concurrent_updates))
         .post_init(_set_menu)
-        .build()
     )
+    if settings.state_file:
+        # Only per-user conversation state is saved; bot_data holds live clients.
+        store = PersistenceInput(bot_data=False, chat_data=False, callback_data=False)
+        builder = builder.persistence(PicklePersistence(settings.state_file, store_data=store, update_interval=30))
+    app = builder.build()
     app.bot_data["settings"] = settings
     app.bot_data["llm"] = llm or OpenAILLM(settings.openai_api_key, settings.openai_model, settings.openai_timeout)
     app.bot_data["limiter"] = RateLimiter(settings.requests_per_hour)

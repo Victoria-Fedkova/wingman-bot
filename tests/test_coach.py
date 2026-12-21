@@ -108,3 +108,14 @@ def test_webhook_url_falls_back_to_render(monkeypatch):
     s = Settings(telegram_token="t", openai_api_key="k", _env_file=None)
     assert s.webhook_url == "https://wingman.onrender.com"
     assert webhook_secret("abc").isalnum() and len(webhook_secret("abc")) == 32
+
+
+def test_rate_limiter_forgets_idle_users():
+    now = [0.0]
+    rl = RateLimiter(2, window=60, clock=lambda: now[0])
+    for user in range(50):
+        rl.allow(user)
+    assert rl.tracked_keys == 50
+    now[0] = 90
+    rl.allow(999)
+    assert rl.tracked_keys == 1

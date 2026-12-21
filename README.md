@@ -36,7 +36,10 @@ picked automatically from the user's Telegram language.
 - **Two run modes.** Long polling for local development; webhook with a secret token in production.
   On Render the public URL is detected automatically.
 - **Safe content choices.** Characters are fictional, prompts forbid comments about looks, and
-  the user's data is kept only in memory for the current session.
+  the user's data is kept only in memory by default.
+- **Optional persistence.** Set `STATE_FILE` to keep users' conversations across restarts
+  (`PicklePersistence`, user data only). It needs a persistent disk; on Render's free plan state
+  resets whenever the instance restarts or sleeps.
 
 ## Project structure
 
@@ -92,6 +95,8 @@ docker run --env-file .env -p 8080:8080 wingman-bot
 | `PORT` | `8080` | Webhook server port |
 | `REQUESTS_PER_HOUR` | `30` | AI calls per user per hour |
 | `DATE_TURNS` | `6` | Messages in a practice date |
+| `MAX_CONCURRENT_UPDATES` | `64` | Updates handled at once (each user's still in order) |
+| `STATE_FILE` | empty | Pickle file for conversations across restarts (needs a persistent disk) |
 
 ## Tests
 

@@ -72,3 +72,15 @@ def test_app_builds_and_registers_handlers(settings):
     from bot.main import build_app
     app = build_app(settings.model_copy(update={"telegram_token": "123:ABC"}), llm=FakeLLM())
     assert len(app.handlers[0]) == len(handlers.COMMANDS) + 2
+
+
+def test_state_file_enables_persistence_of_user_data_only(settings, tmp_path):
+    from bot.main import build_app
+
+    plain = build_app(settings, llm=object())
+    assert plain.persistence is None
+
+    settings.state_file = tmp_path / "state.pickle"
+    app = build_app(settings, llm=object())
+    assert app.persistence is not None
+    assert app.persistence.store_data.user_data and not app.persistence.store_data.bot_data
